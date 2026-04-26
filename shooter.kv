@@ -1,0 +1,93 @@
+<MainScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: '50dp'
+        spacing: '30dp'
+
+        MDIconButton:
+            icon: "cog"
+            pos_hint: {"right":1, "top":1}
+            icon_size: '50dp'
+
+        MDLabel:
+            text: "SHOOTER"
+            halign: 'center'
+            font_size: '60sp'
+
+        Image:
+            source: 'assets/images/rocket.png'
+            size_hint_y: 0.7
+            allow_stretch: True
+        
+        MDRectangleFlatButton:
+            text: "PLAY"
+            font_size: '60sp'
+            pos_hint: {'center_x':0.5, 'center_y':0.5}
+            on_press: 
+                root.manager.current = 'game'
+
+
+<GameScreen>:
+    MDFloatLayout:
+        md_bg_color: 0.2, 0, 0.1, 1
+
+        MDIconButton:
+            icon: "home"
+            pos_hint: {"right": 1, "top": 1}
+            icon_size: "50dp"
+            on_press:
+                root.manager.current = "main"
+
+        MDFloatLayout:
+            id: game
+            MDFloatLayout:
+                id: enemies_layout
+            MDFloatLayout:
+                id: player_layout
+                Image:
+                    id: ship
+                    source: 'assets/images/rocket.png'
+                    size_hint: None, None
+                    size: dp(100), dp(300)
+                    allow_stretch: True
+                    center_x: root.center_x
+                    y: dp(20)
+            
+        MDFloatLayout:
+            id: interface
+            MDBoxLayout:
+                spacing: dp(20)
+                padding: dp(20)
+
+                MDFloatingActionButton:
+                    icon: "arrow-left-bold"
+                    on_press: root.press_key("left")
+                    on_release: root.release_key("left") 
+                
+                MDFloatingActionButton:
+                    icon: "arrow-right-bold"
+                    on_press: root.press_key("right")
+                    on_release: root.release_key("right") 
+                
+                Widget:
+                    size_hint_x: 1
+        
+                MDFloatingActionButton:
+                    icon: "bullet"
+                    on_press: root.press_key("fire")
+                    on_release: root.release_key("fire") 
+
+
+<Bullet>:
+    size_hint: None, None
+    size: 10, 10
+    md_bg_color: app.theme_cls.primary_color
+
+
+<Enemy>:
+    Image:
+        id: enemy_image
+        source: 'assets/images/ufo.png'
+        pos: root.pos
+        size_hint: None, None
+        size: dp(60), dp(100)
